@@ -248,7 +248,9 @@ async function home() {
   let sort = ck.get('sort', null);
   if (!SORTS[sort]) sort = Object.keys(SORTS)[0];
   const saved = ck.get('filters', {});
-  const flt = Object.assign({ showFiltered: false, showHidden: false, hideAI: false, hidePlayed: false, onlyFavorites: false }, saved);
+  const flt = Object.assign({ showFiltered: false, showHidden: false, hideAI: false, playedMode: '', onlyFavorites: false }, saved);
+  if (saved.hidePlayed) flt.playedMode = 'unplayed';
+  delete flt.hidePlayed;
   SECTIONS.forEach(x => flt[x.key] = Object.assign({ inc: [], exc: [] }, flt[x.key]));
   if (saved.inc) { flt.tags.inc = saved.inc; flt.tags.exc = saved.exc || []; delete flt.inc; delete flt.exc; }  /* old cookie format */
   /* clickable tag links */
@@ -256,14 +258,14 @@ async function home() {
   const linked = SECTIONS.find(x => linkParams.has(x.key));
   if (linked) {
     SECTIONS.forEach(x => flt[x.key] = { inc: [], exc: [] });
-    flt.hideAI = flt.hidePlayed = flt.onlyFavorites = false;
+    flt.hideAI = flt.onlyFavorites = false; flt.playedMode = '';
     flt[linked.key].inc = [linkParams.get(linked.key)];
     if (sort === 'Favorites') sort = Object.keys(SORTS)[0];
     ck.set('filters', flt);
     SECTIONS.forEach(x => linkParams.delete(x.key));
     history.replaceState(null, '', location.pathname + (linkParams.toString() ? '?' + linkParams : ''));
   }
-  const activeCount = () => SECTIONS.reduce((n, x) => n + flt[x.key].inc.length + flt[x.key].exc.length, 0) + flt.hideAI + flt.hidePlayed;
+  const activeCount = () => SECTIONS.reduce((n, x) => n + flt[x.key].inc.length + flt[x.key].exc.length, 0) + flt.hideAI;
   const q0 = new URLSearchParams(location.search).get('q'); if (q0) $('#search').value = q0;
 
   const tabs = $('#tabs'), panel = $('#filterPanel');
@@ -283,6 +285,7 @@ async function home() {
     `</div>` +
     `<div class="tabs-row">` +
       `<button class="favtab ${flt.onlyFavorites ? 'on' : ''}" data-fav="1" aria-pressed="${flt.onlyFavorites}">Favorites Only</button>` +
+      `<button class="favtab ${flt.playedMode ? 'on' : ''}" data-played="1" aria-pressed="${!!flt.playedMode}">${flt.playedMode === 'played' ? 'Played Only' : flt.playedMode === 'unplayed' ? 'Unplayed Only' : 'Played/Unplayed'}</button>` +
       `<span class="tabs-right">` +
         (CFG.submitForm ? `<a class="tablink" href="${esc(CFG.submitForm)}" target="_blank" rel="noopener">Submit a new game / update</a>` : '') +
         `<button class="filters ${panel.hidden ? '' : 'on'}" data-f="1">Filters${activeCount() ? ' (' + activeCount() + ')' : ''}</button>` +
@@ -311,9 +314,8 @@ async function home() {
       }).join('') || '<span class="chip">None yet</span>'}</div></div>`).join('') +
       `<div class="fsec"><h3>Other</h3><div class="checks">
         ${box('hideAI', flt.hideAI, 'Hide games that contain AI')}
-        ${box('hidePlayed', flt.hidePlayed, 'Hide games I’ve already played')}
         ${box('showFiltered', flt.showFiltered, 'Show obfuscated content')}
-        ${box('showHidden', flt.showHidden, 'Show hidden games')}</div></div>
+        ${box('showHidden', flt.showHidden, 'Show games I\'ve hidden')}</div></div>
       `;
   };
   const save = () => { ck.set('filters', flt); drawTabs(); drawPanel(); render(); };
@@ -329,6 +331,10 @@ async function home() {
       { panel.hidden = !panel.hidden; } 
     else if (b.dataset.fav)
       { flt.onlyFavorites = !flt.onlyFavorites; ck.set('filters', flt); }
+    else if (b.dataset.played) {
+      flt.playedMode = flt.playedMode === '' ? 'played' : flt.playedMode === 'played' ? 'unplayed' : '';
+      ck.set('filters', flt);
+    }
     else 
       { sort = b.dataset.s; ck.set('sort', sort); }
     drawTabs(); render();
@@ -342,7 +348,7 @@ async function home() {
     else f.inc.push(t);
     save();
   };
-  panel.onchange = e => { if (['hideAI', 'hidePlayed', 'showFiltered', 'showHidden'].includes(e.target.id)) { flt[e.target.id] = e.target.checked; save(); } };
+  panel.onchange = e => { if (['hideAI', 'showFiltered', 'showHidden'].includes(e.target.id)) { flt[e.target.id] = e.target.checked; save(); } };
   $('#search').addEventListener('input', render);
   $('#brand').addEventListener('click', e => { e.preventDefault(); location.href = 'index.html'; location.reload(); });
 
@@ -391,7 +397,7 @@ async function home() {
       (flt.showFiltered || !yes(g.filtered)) &&
       (flt.showHidden || !hid.has(g.id)) &&
       (!flt.onlyFavorites || favs.has(g.id)) &&
-      !(flt.hideAI && yes(g.contains_ai)) && !(flt.hidePlayed && done.has(g.id)) &&
+      !(flt.hideAI && yes(g.contains_ai)) && (flt.playedMode === '' || (flt.playedMode === 'played') === done.has(g.id)) &&
       SECTIONS.every(x => {
         const f = flt[x.key], v = g._v[x.key];
         return (!f.inc.length || (x.any ? f.inc.some(t => v.includes(t)) : f.inc.every(t => v.includes(t)))) && !f.exc.some(t => v.includes(t));
