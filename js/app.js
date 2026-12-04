@@ -523,7 +523,14 @@ async function gamePage() {
 }).join(' ');
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
   const block = (h, t) => t ? `<section class="panel"><h2>${h}</h2><p>${rich(t)}</p></section>` : '';
-  const links = list(g.game_links).map(u => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Play / get on ${esc(host(u))}</a>`).join('') +
+  const pm = list(g.pricing_model).map(p => p.trim().toLowerCase());
+  const tg = list(g.tags).map(t => t.trim().toLowerCase());
+  const isItch = u => /^https?:\/\/([^/]+\.)?itch\.io(\/|$)/i.test(u);
+  const linkVerb = u => tg.includes('browser playable') && isItch(u) ? 'Play on'
+                      : pm.includes('premium purchase') ? 'Buy on'
+                      : pm.includes('membership site') ? 'Get access on'
+                      : 'Download / get on';
+  const links = list(g.game_links).map(u => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${linkVerb(u)} ${esc(host(u))}</a>`).join('') +
     (g.walkthrough ? `<a class="btn alt" href="${esc(blobUrl(id, g.walkthrough))}" target="_blank" rel="noopener">Walkthrough</a>` : '') +
     [...new Set([...list(g.creator_links), ...list(g.creator_link)])].map(u => `<a class="btn alt" href="${esc(u)}" target="_blank" rel="noopener">Creator on ${esc(siteName(u))}</a>`).join('') +
     (g.forum_link ? `<a class="btn alt" href="${esc(g.forum_link)}" target="_blank" rel="noopener">Forum thread</a>` : '');
