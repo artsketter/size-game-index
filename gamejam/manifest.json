@@ -1,29 +1,29 @@
 {
   "notes": [
     {
-      "path": "Planning/Choosing a theme.md",
+      "path": "Choosing a theme.md",
       "tags": [
         "planning"
       ]
     },
     {
-      "path": "Planning/Scoping your game.md",
-      "tags": [
-        "recommended",
-        "planning"
-      ]
-    },
-    {
-      "path": "Running a jam/Prizes.md",
+      "path": "Prizes.md",
       "tags": [
         "running"
       ]
     },
     {
-      "path": "Running a jam/Rules and judging.md",
+      "path": "Rules and judging.md",
       "tags": [
         "running",
         "running/judging"
+      ]
+    },
+    {
+      "path": "Scoping your game.md",
+      "tags": [
+        "recommended",
+        "planning"
       ]
     },
     {
