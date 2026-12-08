@@ -1,0 +1,101 @@
+/* Game Jam Guide (gamejam.html). Uses the theme variables from style.css. */
+
+/* layout */
+.gj{display:grid;grid-template-columns:clamp(240px,24vw,320px) minmax(0,1fr);min-height:calc(100vh - var(--nav));background:var(--content)}
+.gj-explorer{position:sticky;top:var(--nav);align-self:start;height:calc(100vh - var(--nav));overflow-y:auto;overscroll-behavior:contain;padding:1rem .75rem 2rem;background:var(--panel);border-right:1px solid var(--line)}
+.gj-note{min-width:0;padding:2rem clamp(1rem,4vw,3.5rem) 5rem;outline:none}
+.gj-scrim{display:none}
+
+/* explorer */
+.gj-vault{font-size:1.25rem;padding:0 .6rem .9rem}
+.gj-explorer h3{margin:0 0 .35rem;padding:0 .6rem;font:600 .85rem/1.4 var(--body);color:var(--muted)}
+.gj-rec{margin:0 0 1.1rem;padding:.6rem .4rem .45rem;border:1px solid var(--line);border-radius:var(--r);background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.gj-rec[hidden]{display:none}
+.gj-rec h3{color:var(--accent)}
+.gj-rec ul{list-style:none;margin:0;padding:0}
+.gj-rec .gj-link::before{content:"★";flex-shrink:0;color:var(--accent);font-size:.8em}
+.gj-link{display:flex;align-items:baseline;gap:.4rem;padding:.3rem .6rem;border-radius:6px;color:var(--text);text-decoration:none;line-height:1.35}
+.gj-link:hover{background:color-mix(in srgb,var(--text) 9%,transparent)}
+.gj-link.on{background:var(--panel2);color:var(--accent);font-weight:600}
+.gj-sub{margin-left:auto;padding-left:.5rem;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.78rem;font-weight:400}
+.gj-folder > summary{display:flex;align-items:center;gap:.4rem;padding:.3rem .6rem;border-radius:6px;list-style:none;cursor:pointer;user-select:none;color:var(--muted);font-weight:600;line-height:1.35}
+.gj-folder > summary::-webkit-details-marker{display:none}
+/* chevrons for folders and foldable callouts */
+.gj-folder > summary::before,summary.gj-callout-title::after{content:"";flex-shrink:0;width:.4em;height:.4em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+.gj-folder[open] > summary::before,details[open].gj-callout > summary.gj-callout-title::after{transform:rotate(45deg)}
+.gj-folder > summary:hover{background:color-mix(in srgb,var(--text) 9%,transparent);color:var(--text)}
+.gj-children{margin-left:.9rem;padding-left:.3rem;border-left:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.gj-folder > summary::before,summary.gj-callout-title::after{transition:transform .12s}}
+
+/* note header */
+.gj-head,.gj-body,.gj-msg{max-width:46rem;margin-inline:auto}
+.gj-crumb{margin-bottom:.35rem;color:var(--muted);font-size:.9rem}
+.gj-title{font-size:clamp(1.9rem,4vw,2.7rem)}
+.gj-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.8rem}
+.gj-tag{display:inline-block;padding:.05rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);font-size:.82rem;line-height:1.5}
+.gj-msg{padding:2rem 0;color:var(--muted)}
+
+/* note body */
+.gj-body{margin-top:1.5rem;font-size:1.07rem;line-height:1.7}
+.gj-body > :first-child{margin-top:0}
+.gj-body h1,.gj-body h2,.gj-body h3,.gj-body h4,.gj-body h5,.gj-body h6{margin:2rem 0 .6rem;scroll-margin-top:calc(var(--nav) + 1rem)}
+.gj-body h1{font-size:1.9rem}
+.gj-body h2{font-size:1.5rem}
+.gj-body h3{font-size:1.25rem}
+.gj-body h4,.gj-body h5,.gj-body h6{font-size:1.1rem}
+.gj-body p,.gj-body ul,.gj-body ol,.gj-body pre,.gj-body blockquote,.gj-body .gj-tablewrap{margin:0 0 1rem}
+.gj-body ul,.gj-body ol{padding-left:1.6rem}
+.gj-body li + li{margin-top:.2rem}
+.gj-body li > ul,.gj-body li > ol{margin:.25rem 0 0}
+.gj-body li:has(> input[type=checkbox]){margin-left:-1.4rem;list-style:none}
+.gj-body input[type=checkbox]{margin-right:.5rem;vertical-align:-.1em;accent-color:var(--good)}
+.gj-body a:hover{text-decoration-thickness:2px}
+.gj-body blockquote{padding:.1rem 1rem;border-left:3px solid var(--line);color:var(--muted)}
+.gj-body blockquote > :last-child{margin-bottom:0}
+.gj-body code{padding:.05rem .3rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);font:.9em ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.gj-body pre{padding:.9rem 1rem;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);line-height:1.5}
+.gj-body pre code{padding:0;border:0;background:none}
+.gj-body hr{margin:2rem 0;border:0;border-top:1px solid var(--line)}
+.gj-body img{max-width:100%;height:auto;border-radius:6px}
+.gj-body mark{padding:0 .15em;border-radius:3px;background:color-mix(in srgb,var(--accent) 35%,transparent);color:inherit}
+.gj-tablewrap{overflow-x:auto}
+.gj-body table{min-width:100%;width:max-content;border-collapse:collapse}
+.gj-body th,.gj-body td{padding:.45rem .75rem;border:1px solid var(--line);text-align:left;vertical-align:top}
+.gj-body th{background:var(--panel);font-family:var(--head)}
+.gj-wikilink{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent)}
+.gj-wikilink:hover{border-bottom-color:var(--accent)}
+.gj-unresolved{border-bottom:1px dashed var(--muted);color:var(--muted);cursor:help}
+
+/* callouts: > [!tip] Title */
+.gj-callout{--c:#4f9de0;margin:0 0 1rem;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-left:4px solid var(--c);border-radius:var(--r);background:color-mix(in srgb,var(--c) 11%,var(--content))}
+.gj-callout-title{display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem;color:var(--c);font:700 1rem/1.4 var(--head)}
+.gj-callout-body{padding:0 .9rem .6rem}
+.gj-callout-body > :last-child{margin-bottom:0}
+summary.gj-callout-title{list-style:none;cursor:pointer}
+summary.gj-callout-title::-webkit-details-marker{display:none}
+summary.gj-callout-title::after{margin-left:auto}
+.gj-callout[data-callout=tip],.gj-callout[data-callout=success],.gj-callout[data-callout=check],.gj-callout[data-callout=done]{--c:var(--good)}
+.gj-callout[data-callout=warning],.gj-callout[data-callout=caution],.gj-callout[data-callout=attention]{--c:#e0a030}
+.gj-callout[data-callout=danger],.gj-callout[data-callout=error],.gj-callout[data-callout=failure],.gj-callout[data-callout=fail],.gj-callout[data-callout=missing],.gj-callout[data-callout=bug]{--c:var(--bad)}
+.gj-callout[data-callout=example]{--c:#a98be0}
+.gj-callout[data-callout=quote],.gj-callout[data-callout=cite]{--c:var(--muted)}
+.gj-callout[data-callout=question],.gj-callout[data-callout=help],.gj-callout[data-callout=faq],.gj-callout[data-callout=abstract],.gj-callout[data-callout=summary],.gj-callout[data-callout=tldr]{--c:#4fc1c9}
+
+/* the pale callout colours need more contrast on the light theme */
+:root[data-theme="light"] .gj-callout-title{color:color-mix(in srgb,var(--c) 45%,var(--text))}
+
+/* mobile: the explorer becomes a slide-over opened with the Files button */
+.gj-filesbtn{display:none;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--content);color:var(--text);font:600 .9rem var(--body);cursor:pointer}
+.gj-filesbtn:hover,.gj-filesbtn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:820px){
+  .gj{grid-template-columns:minmax(0,1fr)}
+  .gj-filesbtn{display:inline-block}
+  .gj-explorer{position:fixed;top:var(--nav);bottom:0;left:0;z-index:40;width:min(320px,86vw);height:auto;transform:translateX(-100%);visibility:hidden;box-shadow:6px 0 18px rgba(0,0,0,.35)}
+  .gj.open .gj-explorer{transform:none;visibility:visible}
+  .gj-scrim{display:block;position:fixed;inset:var(--nav) 0 0 0;z-index:39;background:rgba(0,0,0,.45)}
+  .gj-scrim[hidden]{display:none}
+}
+@media(max-width:820px) and (prefers-reduced-motion:no-preference){
+  .gj-explorer{transition:transform .2s,visibility 0s .2s}
+  .gj.open .gj-explorer{transition:transform .2s,visibility 0s}
+}

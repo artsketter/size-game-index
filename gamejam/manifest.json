@@ -1,0 +1,40 @@
+{
+  "notes": [
+    {
+      "path": "Planning/Choosing a theme.md",
+      "tags": [
+        "planning"
+      ]
+    },
+    {
+      "path": "Planning/Scoping your game.md",
+      "tags": [
+        "recommended",
+        "planning"
+      ]
+    },
+    {
+      "path": "Running a jam/Prizes.md",
+      "tags": [
+        "running"
+      ]
+    },
+    {
+      "path": "Running a jam/Rules and judging.md",
+      "tags": [
+        "running",
+        "running/judging"
+      ]
+    },
+    {
+      "path": "Welcome.md",
+      "tags": [
+        "recommended",
+        "intro",
+        "jam",
+        "beginner"
+      ]
+    }
+  ],
+  "files": []
+}
