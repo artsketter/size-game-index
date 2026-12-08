@@ -530,6 +530,9 @@ async function gamePage() {
                       : pm.includes('premium purchase') ? 'Buy on'
                       : pm.includes('membership site') ? 'Get access on'
                       : 'Download / get on';
+  const entryRows = row('Entry updated', esc(g.entry_last_updated)) +
+                  row('Entry created', esc(g.creation_time)) +
+                  row('Submitted by', esc(list(g.submitter).join(', ')));
   const links = list(g.game_links).map(u => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${linkVerb(u)} ${esc(host(u))}</a>`).join('') +
     (g.walkthrough ? `<a class="btn alt" href="${esc(blobUrl(id, g.walkthrough))}" target="_blank" rel="noopener">Walkthrough</a>` : '') +
     [...new Set([...list(g.creator_links), ...list(g.creator_link)])].map(u => `<a class="btn alt" href="${esc(u)}" target="_blank" rel="noopener">Creator on ${esc(siteName(u))}</a>`).join('') +
@@ -546,6 +549,7 @@ async function gamePage() {
       <section class="panel checks"><label class="check"><input type="checkbox" id="playedBox">Mark as played</label><label class="check"><input type="checkbox" id="favBox"> Favorite</label><label class="check"><input type="checkbox" id="hideBox"> Hide</label><small class="check-note">Played games are stored in your browser. New updates for played games toggle this box off and add a persisting “New Update!” popup until you visit the page again.</small></section>
       <section class="panel scores">${ratingsTip(g, D)}<button type="button" class="info-btn" id="scoreInfoBtn" aria-expanded="false" aria-controls="scoreInfo" title="How are games scored?">?</button></section>
       <section class="panel"><dl>
+        ${row('Author(s)', esc(g.authors))}
         ${row('Time to complete', fchips('time_to_complete', g.time_to_complete))}
         ${row('Size Category', fchips('size_types', g.size_category))}
         ${row('Tags', fchips('tags', g.tags))}
@@ -555,17 +559,14 @@ async function gamePage() {
         ${row('Engine', fchips('game_engine', g.game_engine))}
         ${row('Art style', fchips('art_style', g.main_art_style))}
         ${row('Languages', fchips('languages', g.languages))}
-        ${row('Authors', esc(g.authors))}
         ${row('Release date', esc(g.release_date))}
         ${row('Last updated', esc(g.last_updated))}
         ${row('Latest update', g.latest_content_update ? `<span class="multiline">${rich(g.latest_content_update)}</span>` : '')}
         ${row('Contains AI', yes(g.contains_ai) ? 'Yes' : 'No')}
-        ${row('Entry updated', esc(g.entry_last_updated))}
-        ${row('Entry created', esc(g.creation_time))}
-        ${row('Submitted by', esc(list(g.submitter).join(', ')))}
       </dl></section>
       ${links ? `<section class="panel links">${links}</section>` : ''}
       ${block('Installation instructions', g.instructions)}
+      ${entryRows ? `<section class="panel"><dl>${entryRows}</dl></section>` : ''}
     </aside></div>`;
   el.insertAdjacentHTML('beforeend', `<aside id="scoreInfo" class="score-info" hidden aria-label="How are games scored?">
     <button type="button" class="close" aria-label="Close">×</button>
