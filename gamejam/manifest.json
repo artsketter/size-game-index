@@ -1,38 +1,36 @@
 {
   "notes": [
     {
-      "path": "Choosing a theme.md",
+      "path": "Choosing your tools.md",
+      "tags": []
+    },
+    {
+      "path": "Coming up with ideas.md",
+      "tags": []
+    },
+    {
+      "path": "Intro.md",
       "tags": [
-        "planning"
+        "recommended",
+        "intro"
       ]
     },
     {
       "path": "Prizes.md",
-      "tags": [
-        "running"
-      ]
+      "tags": []
     },
     {
       "path": "Rules and judging.md",
-      "tags": [
-        "running",
-        "running/judging"
-      ]
+      "tags": []
     },
     {
-      "path": "Scoping your game.md",
-      "tags": [
-        "recommended",
-        "planning"
-      ]
+      "path": "Sourcing your game assets.md",
+      "tags": []
     },
     {
-      "path": "Welcome.md",
+      "path": "Using version control.md",
       "tags": [
-        "recommended",
-        "intro",
-        "jam",
-        "beginner"
+        "recommended"
       ]
     }
   ],
