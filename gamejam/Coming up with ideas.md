@@ -7,7 +7,7 @@ See if you can come up with any interesting game mechanics relating to the theme
 Before you come up with a bunch of size scenarios, think about what the moment-to-moment gameplay for your game idea should be like. Do you want to make an exploration-style game or something more focused on minigame-style segments?
 Try and keep your core game experience tight, with room for more mechanics down the line. If you can't create a basic implementation of the game's core mechanic(s) in a weekend, it's probably too ambitious to create during the course of the game jam.
 
->[!tip] The one sentence rule
+>[!tip] Rule of thumb - One Sentence Rule
 >If you can't describe your game idea in one sentence, then the scope is very likely too ambitious to make for a game jam.
 ## Take Inspiration from existing games
 You don't have to force yourself to come up with something entirely novel. If there is a game mechanic from another game which suits your idea try and recreate it and build on that as your foundation.
