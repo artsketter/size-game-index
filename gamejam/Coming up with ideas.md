@@ -10,5 +10,5 @@ Try and keep your core game experience tight, with room for more mechanics down 
 >[!tip] The one sentence rule
 >If you can't describe your game idea in one sentence, then the scope is very likely too ambitious to make for a game jam.
 ## Take Inspiration from existing games
-Don't force yourself to come up with something entirely novel. If there is a game mechanic from another game which suits your idea try and recreate it and build on that as your foundation.
+You don't have to force yourself to come up with something entirely novel. If there is a game mechanic from another game which suits your idea try and recreate it and build on that as your foundation.
 The Size Game Index can help you search for specific types of games if you want to see how others have tackled similar concepts.

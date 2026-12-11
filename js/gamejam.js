@@ -86,6 +86,23 @@
   }
   const isExternal = href => /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('//');
 
+  /* Image options, written after the file name or inside the alt text, separated by |
+       ![[pic.png|right|300]]   ![right|300](pic.png)
+     wrap modes: left / right (text flows around the image), center (own line, centred); size: 300 or 300x200 */
+  const WRAP_MODES = ['left', 'right', 'center'];
+  function imgOptions(spec) {
+    const o = { mode: '', width: '', height: '', alt: '' }, alt = [];
+    String(spec || '').split('|').map(s => s.trim()).filter(Boolean).forEach(part => {
+      const size = /^(\d+)(?:x(\d+))?$/.exec(part);
+      if (size) { o.width = size[1]; o.height = size[2] || ''; }
+      else if (WRAP_MODES.includes(lower(part))) o.mode = lower(part);
+      else alt.push(part);
+    });
+    o.alt = alt.join(' ');
+    return o;
+  }
+  const imgAttrs = o => `${o.mode ? ` data-wrap="${o.mode}"` : ''}${o.width ? ` width="${o.width}"` : ''}${o.height ? ` height="${o.height}"` : ''}`;
+
   /* ---------- markdown: Obsidian extensions for marked ---------- */
   function renderWikilink(t) {
     const dir = current ? current.dir : '';
@@ -93,9 +110,8 @@
       if (IMG_RE.test(t.target)) {
         const f = resolveFile(t.target);
         if (!f) return `<span class="gj-unresolved" title="File not found">${esc(t.target)}</span>`;
-        const size = /^(\d+)(?:x(\d+))?$/.exec(t.alias);
-        const dims = size ? ` width="${size[1]}"${size[2] ? ` height="${size[2]}"` : ''}` : '';
-        return `<img class="gj-img" src="${esc(fileUrl(f))}" alt="${esc(size ? t.target : t.alias || t.target)}"${dims} loading="lazy">`;
+        const o = imgOptions(t.alias);
+        return `<img class="gj-img" src="${esc(fileUrl(f))}" alt="${esc(o.alt || t.target)}"${imgAttrs(o)} loading="lazy">`;
       }
       const note = resolveNote(t.target, dir);
       if (note) return `<a class="gj-wikilink" href="${routeOf(note.id, t.heading)}">${esc(note.title)}</a>`;
@@ -153,7 +169,9 @@
       if (fold === '+') box.open = true;
       const head = document.createElement(fold ? 'summary' : 'div');
       head.className = 'gj-callout-title';
-      head.innerHTML = title.trim() || kind[0].toUpperCase() + kind.slice(1);
+      const label = document.createElement('span');   /* one flex item, so inline code stays in the text flow */
+      label.innerHTML = title.trim() || kind[0].toUpperCase() + kind.slice(1);
+      head.append(label);
       const body = document.createElement('div');
       body.className = 'gj-callout-body';
       if (rest.trim()) p.innerHTML = rest; else p.remove();
@@ -222,6 +240,19 @@
       const src = img.getAttribute('src') || '';
       if (!isExternal(src) && !src.startsWith('data:')) img.setAttribute('src', fileUrl(joinPath(note.dir, decode(src))));
       img.loading = 'lazy';
+      const o = imgOptions(img.getAttribute('alt'));
+      if (o.mode || o.width) {
+        img.alt = o.alt;
+        if (o.mode) img.dataset.wrap = o.mode;
+        if (o.width) img.setAttribute('width', o.width);
+        if (o.height) img.setAttribute('height', o.height);
+      }
+    });
+
+    /* a paragraph that holds nothing but a floated image shouldn't add a gap above the text it sits beside */
+    root.querySelectorAll('img[data-wrap=left],img[data-wrap=right]').forEach(img => {
+      const p = img.parentElement;
+      if (p.tagName === 'P' && p.children.length === 1 && !p.textContent.trim()) p.classList.add('gj-floatonly');
     });
 
     root.querySelectorAll('table').forEach(t => {
