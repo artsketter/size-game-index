@@ -8,7 +8,7 @@ If you are proficient, try and create just your core characters/assets yourself,
 [Poly Haven](https://polyhaven.com/) - Realistic 2D/3D
 
 [Sketchfab](https://sketchfab.com/) - 3D
-[Mixamo](mixamo.com) - 3D Animation
+[Mixamo](https://www.mixamo.com/) - 3D Animation
 
 [Open Music Archive](https://www.openmusicarchive.org/) - Audio
 [Sonniss GameAudioGDC](https://sonniss.com/gameaudiogdc/) - Miscellaneous Sound Effects
@@ -18,8 +18,8 @@ If you are proficient, try and create just your core characters/assets yourself,
 ## NSFW
 [Scrag_boy 3D models](https://mega.nz/folder/F6YCxDqQ#FhcTJumuLJIKcFOc_b8EEg) - High-poly animation models (not optimized for use in a game) (Use IP-infringing characters at your own risk)
 
-[OpenNSFW free pack]([https://mega.nz/file/IYpSgAbZ#6FxwVPQoTZ9ivBYbkJ4RY9dusAdtHiIkUskbZAfHqMs](https://opennsfw.carrd.co/)) - Miscellaneous sound effects
-[RaptorAudio Pack 9.0]([discord.gg/XUFcqACfgv](https://t.co/oHzsJX8XQY)) - Miscellaneous sound effects
+[OpenNSFW free pack](https://opennsfw.carrd.co/) - Miscellaneous sound effects
+[RaptorAudio Pack 9.0](discord.gg/XUFcqACfgv) - Miscellaneous sound effects (gdrive link on their discord)
 [Expandinator's BE SFX Pack](https://www.dropbox.com/scl/fo/afh2au3dwo3tenqf6ep31/AH9134HyqwmF95AyQioWEyA?dl=0&rlkey=xkg4r1v8kh2br451kb1rvpv18) - Growth/Expansion sound effects
 [alot-of-axolotl's Wet Sounds V2](https://drive.google.com/drive/folders/1hHJYQYAXe-6pseKwl2DH5lOQlGUVih1v) - Wet sex sound effects
 [PointyAux free NSFW Pack v4.0](https://drive.google.com/drive/folders/1sN9EnJWQGEmdEmjhqNZH8R-HMwGVTTXj) - Miscellaneous & sex sound effects
