@@ -2,8 +2,7 @@
 tags:
   - recommended
 ---
-This guide contains some helpful tips to get you started if you've never participated in a game jam before.
-
+This guide contains some helpful tips to get you started.
 ## [[Rules and judging|Rules for submitting a game]]
 
 ## Start Here

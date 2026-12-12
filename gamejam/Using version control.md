@@ -9,4 +9,4 @@ This also lets you roll back to previous versions of your project in case someth
 
 Download [GitHub Desktop](https://github.com/apps/desktop) to easily manage your git uploads.
 
->[!tip] You don't need to back up *all* files from your project, add any generic game engine files to `.gitignore` so that they are not tracked.
+>[!tip] Don't back up *all* files from your project, add any generic game engine files to `.gitignore` so that they are not tracked.

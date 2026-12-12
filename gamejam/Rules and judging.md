@@ -7,9 +7,9 @@
 - Any other AI usage **AT ALL** has to include an in-depth disclosure, or the game will not be eligible for voting
 
 >[!warning] Any game that is determined to have used AI without a sufficiently in-depth disclosure will be retroactively disqualified.
->It is not enough to simply say "I used AI for this". 
->Go into detail about why you had to use AI, and which tools you used. 
->Be mindful with your use of AI, as it will harm your growth if used inappropriately.
+>- It is not enough to simply say "I used AI for this". 
+>- Go into detail about why you had to use AI, and which tools you used. 
+>- Be mindful with your use of AI, as it will harm your growth if used inappropriately.
 
 # Rating Criteria
 
