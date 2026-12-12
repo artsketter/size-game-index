@@ -13,12 +13,12 @@
 
 # Rating Criteria
 
-|                    |                                                                           |
-| ------------------ | ------------------------------------------------------------------------- |
-| Size Difference    | How well a game managed to convey the appeals of size difference for you. |
-| Fun Factor         | How fun the game was, disregarding other metrics.                         |
-| Unique Game Design | Did the game manage to implement a unique mechanic in its gameplay?       |
-| Graphics           | The quality and usage of visual elements in the game.                     |
-| Sound Design       | The quality and usage of music and audio effects in the game.             |
-| Theme              | How well the game was able to interpret and adapt the theme.              |
-| Overall            | An overall score considering the game as a whole package.                 |
+|                 |                                                                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Size Difference | How well a game managed to convey the appeals of size difference for you.<br>- Did the mechanics evoke some type of power disparity?<br>- Did the art use perspective effectively to sell the fantasy? |
+| Fun Factor      | How fun the game was, disregarding other metrics.                                                                                                                                                      |
+| Game Design     | The quality of the playable elements in the game.<br>- Did the game manage to implement a unique mechanic in its gameplay?                                                                             |
+| Graphics        | The quality and usage of visual elements in the game.<br>- Was the visual style consistent throughout?<br>- Is the game visually distinctive?                                                          |
+| Sound Design    | The quality and usage of music and audio effects in the game.<br>- Was the use of audio appropriate?                                                                                                   |
+| Theme           | How well the game was able to interpret and adapt the theme.                                                                                                                                           |
+| Overall         | An overall score considering the game as a whole package.                                                                                                                                              |

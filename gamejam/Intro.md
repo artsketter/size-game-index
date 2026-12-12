@@ -2,6 +2,8 @@
 tags:
   - recommended
 ---
+# Work in progress - The content of this site is not final.
+
 This guide contains some helpful tips to get you started.
 ## [[Rules and judging|Rules for submitting a game]]
 

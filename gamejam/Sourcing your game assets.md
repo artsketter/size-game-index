@@ -25,5 +25,5 @@ If you are proficient, try and create just your core characters/assets yourself,
 [PointyAux free NSFW Pack v4.0](https://drive.google.com/drive/folders/1sN9EnJWQGEmdEmjhqNZH8R-HMwGVTTXj) - Miscellaneous & sex sound effects
 [dominaexcrucior's unclothing sounds](https://freesound.org/search/?f=pack_grouping%3A%2236311_Clothing_getting+undressed%22&s=Date+added+%28newest+first%29&g=1&page=1#sound) - Removing clothes sound effects
 [nounsthesame's Audio Collection](https://mega.nz/folder/YVJ3ECLT#4wZv51Pe2xV5ip4cdcB1-A) - Miscellaneous sound effects including burps & farts
-[Onara](https://onara-mp3.com/) - Fart sounds
+[Onara](https://onara-mp3.com/) - Various fart sounds
 [Orange_Zemenar Fart Collection](https://www.dropbox.com/scl/fo/1v0h0c6h1ose3qq2gh0f0/AMhCt7AZs7RQYkakhzr7_h0?dl=0&rlkey=9uu898pi4c9egrc8omkxkky1r) - Various fart sounds
