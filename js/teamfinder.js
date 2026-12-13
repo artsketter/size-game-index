@@ -180,6 +180,7 @@
       h('div', { class: 'thumb tf-thumb' }, avatar(p, 88)),
       h('div', { class: 'body' },
         h('div', {}, h('h3', {}, p.display_name), h('div', { class: 'tf-handle' }, '@' + p.discord_username)),
+        p.bio ? h('p', { class: 'sum tf-sum' }, p.bio) : null,
         p.experience ? h('div', { class: 'meta' }, h('span', { class: 'boxed' }, levelLabel(p.experience))) : null,
         skillChips(p, 4),
         match.length ? h('div', { class: 'tf-match' }, match) : null));
@@ -196,6 +197,7 @@
       h('div', { class: 'thumb tf-thumb' }, avatar(me, 88)),
       h('div', { class: 'body' },
         h('div', {}, h('h3', {}, me.display_name), h('div', { class: 'tf-handle' }, '@' + me.discord_username)),
+        me.bio ? h('p', { class: 'sum tf-sum' }, me.bio) : null,
         me.experience ? h('div', { class: 'meta' }, h('span', { class: 'boxed' }, levelLabel(me.experience))) : null,
         chips,
         h('div', { class: 'tf-match' }, h('span', { class: 'tf-good' }, 'This is you'), ' · Click to edit')));
