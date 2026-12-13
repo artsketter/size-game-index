@@ -29,6 +29,7 @@
 .tf-card.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
 .tf-thumb{display:grid;place-items:center;aspect-ratio:2/1}
 .tf-card h3{overflow-wrap:anywhere}
+.tf-card.tf-me{border:2px dashed var(--accent)}
 .tf-handle{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
 .tf-match{margin:0;color:var(--muted);font-size:.84rem;line-height:1.4}
 .tf-match .tf-good{color:var(--good);font-weight:600}

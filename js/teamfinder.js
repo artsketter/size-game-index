@@ -186,10 +186,28 @@
     card.addEventListener('click', () => openProfile(p, card));
     return card;
   }
+  /* My own card: shown first when my profile is visible. Clicking it opens the edit panel. */
+  function buildMyCard() {
+    const skills = me.skills || [];
+    const chips = skills.length ? h('div', { class: 'chips' },
+      skills.slice(0, 4).map(s => h('span', { class: 'chip' }, s)),
+      skills.length > 4 ? h('span', { class: 'chip' }, `+${skills.length - 4}`) : null) : null;
+    const card = h('button', { type: 'button', class: 'card tf-card tf-me' },
+      h('div', { class: 'thumb tf-thumb' }, avatar(me, 88)),
+      h('div', { class: 'body' },
+        h('div', {}, h('h3', {}, me.display_name), h('div', { class: 'tf-handle' }, '@' + me.discord_username)),
+        me.experience ? h('div', { class: 'meta' }, h('span', { class: 'boxed' }, levelLabel(me.experience))) : null,
+        chips,
+        h('div', { class: 'tf-match' }, h('span', { class: 'tf-good' }, 'This is you'), ' · Click to edit')));
+    card.addEventListener('click', openPanel);
+    return card;
+  }
   function renderList() {
     rankProfiles();
     const sorted = [...profiles].sort(compare);
-    gallery.replaceChildren(...sorted.map(buildCard));
+    const cards = sorted.map(buildCard);
+    if (me && me.visible) cards.unshift(buildMyCard());
+    gallery.replaceChildren(...cards);
     $('#empty').hidden = sorted.length > 0;
     $('#count').textContent = sorted.length ? plural(sorted.length, 'person', 'people') : '';
   }
@@ -385,6 +403,7 @@
     box.disabled = false;
     if (res.error) { box.checked = !want; setStatus(friendly(res.error, 'Couldn’t change that. Please try again.'), 'error'); return; }
     updateVisHint();
+    renderList();      /* add or remove my own card at the top of the list */
     setStatus(want ? 'Your profile is now visible.' : 'Your profile is now hidden.', 'ok');
   });
   $('#fBio').addEventListener('input', updateBioCount);
