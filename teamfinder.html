@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Only this site's own files, Supabase, Discord's image host and the site fonts may load. If you move Supabase to a custom domain, change connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eekHvZhj/SupQGd4xts59+Ts36dunBqJE19XfpLsuVk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://cdn.discordapp.com; connect-src https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#262626">
+<title>Team Finder – Size Game Index</title>
+<link rel="icon" href="images/tthinkCrop.png">
+
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/teamfinder.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="./"><img src="images/tthinkCrop.png" alt="" width="34" height="34"><span><span class="shrink"><span style="--i:0">S</span><span style="--i:1">i</span><span style="--i:2">z</span><span style="--i:3">e</span></span> Game Index</span></a>
+  <div class="nav-right">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode"></button>
+    <button id="profileBtn" class="tf-avatarbtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="profilePanel" aria-label="Open my profile" hidden></button>
+  </div>
+</header>
+
+<!-- Everything below the navbar stays hidden until someone is signed in -->
+<section id="gate" class="tf-gate">
+  <p id="gateLoading" class="tf-gate-msg">Checking sign-in…</p>
+  <div id="gateLogin" class="tf-login" hidden>
+    <h1>Team finder</h1>
+    <p>Find people to team up with for the game jam. Sign in with Discord to see who’s looking for a team and to set up your own profile.</p>
+    <p id="gateError" class="tf-error" role="alert" hidden></p>
+    <button id="loginBtn" class="tf-discord-btn" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+      Sign in with Discord
+    </button>
+    <p class="tf-fine">Profiles are only visible to signed-in members, and yours stays hidden until you choose to show it. We keep your Discord username and avatar plus whatever you add to your profile, and you can delete all of it at any time.</p>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <section class="intro tf-intro">
+    <h1>Team finder</h1>
+    <p>People are listed best match first: the same experience level as you, with skills you don’t have yet.</p>
+    <div id="notice" class="tf-notice" hidden>
+      <span id="noticeText"></span>
+      <button id="noticeBtn" class="tf-linkbtn" type="button">Open my profile</button>
+    </div>
+  </section>
+  <p id="count" class="tf-count" aria-live="polite"></p>
+  <section id="gallery" class="gallery" aria-label="People looking for a team"></section>
+  <p id="empty" class="empty" hidden>Nobody else has made their profile visible yet.</p>
+  <div id="loadError" class="tf-loaderror" hidden>
+    <p>Couldn’t load the team finder. Check your connection and try again.</p>
+    <button id="retryBtn" class="btn alt" type="button">Try again</button>
+  </div>
+</main>
+
+<div id="scrim" class="tf-scrim" hidden></div>
+
+<!-- Side panel: edit my profile -->
+<aside id="profilePanel" class="tf-panel" aria-labelledby="panelTitle" hidden>
+  <button id="panelClose" class="tf-close" type="button" aria-label="Close profile panel">×</button>
+  <h2 id="panelTitle">My profile</h2>
+
+  <form id="profileForm" novalidate autocomplete="off">
+    <label class="tf-switch">
+      <input id="fVisible" type="checkbox" role="switch">
+      <span class="tf-track" aria-hidden="true"></span>
+      <span>Show my profile to other users</span>
+    </label>
+    <p id="visHint" class="tf-hint"></p>
+
+    <div class="tf-identity">
+      <span id="pAvatar"></span>
+      <div class="tf-identity-text">
+        <label for="fName">Display name</label>
+        <input id="fName" type="text" maxlength="32" spellcheck="false">
+        <div id="pHandle" class="tf-handle"></div>
+      </div>
+    </div>
+
+    <div class="tf-field">
+      <label for="fBio">Description</label>
+      <textarea id="fBio" rows="5" maxlength="500" placeholder="What are you into? What are you hoping to make?"></textarea>
+      <div id="bioCount" class="tf-count-small">0 / 500</div>
+    </div>
+
+    <div class="tf-field">
+      <label for="fExp">Experience level</label>
+      <select id="fExp"></select>
+    </div>
+
+    <fieldset class="tf-field tf-skills">
+      <legend>Software I’m proficient in <span id="skillCount" class="tf-count-small"></span></legend>
+      <div id="skillBox" class="tf-skillbox"></div>
+    </fieldset>
+
+    <fieldset class="tf-field tf-linksfield">
+      <legend>Social links <span class="tf-count-small">(https, up to 6)</span></legend>
+      <ul id="linkList" class="tf-linklist"></ul>
+      <p id="linkError" class="tf-error" role="alert" hidden></p>
+      <button id="addLink" class="btn alt tf-small" type="button">Add a link</button>
+    </fieldset>
+
+    <div class="tf-actions">
+      <button id="saveBtn" class="btn" type="submit">Save profile</button>
+      <p id="saveStatus" class="tf-status" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <div class="tf-account">
+    <button id="logoutBtn" class="btn alt" type="button">Log out</button>
+    <button id="deleteBtn" class="tf-linkbtn tf-danger" type="button">Delete my account…</button>
+    <p class="tf-fine">Your Discord username and avatar are copied from Discord each time you sign in and can’t be edited here.</p>
+  </div>
+</aside>
+
+<!-- Pop-up: one person's full profile -->
+<dialog id="profileDialog" class="tf-dialog" aria-labelledby="dlgName">
+  <div class="tf-dialog-inner">
+    <button id="dlgClose" class="tf-close" type="button" aria-label="Close">×</button>
+    <div class="tf-dlg-head">
+      <span id="dlgAvatar"></span>
+      <div>
+        <h2 id="dlgName"></h2>
+        <div id="dlgHandle" class="tf-handle"></div>
+        <div id="dlgLevel" class="meta"></div>
+      </div>
+    </div>
+    <p id="dlgMatch" class="tf-match"></p>
+    <section id="dlgBioSec"><h3>About</h3><p id="dlgBio" class="tf-bio"></p></section>
+    <section id="dlgSkillsSec"><h3>Software</h3><div id="dlgSkills" class="chips"></div><p class="tf-legend">Outlined skills are ones you don’t have yet.</p></section>
+    <section id="dlgLinksSec"><h3>Links</h3><ul id="dlgLinks" class="tf-links"></ul></section>
+    <div class="tf-dlg-actions"><a id="dlgDiscord" class="btn" target="_blank" rel="noopener noreferrer">Open in Discord</a></div>
+  </div>
+</dialog>
+
+<script src="js/supabase.js"></script>
+<script src="js/teamfinder.js"></script>
+</body>
+</html>

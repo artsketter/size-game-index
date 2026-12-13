@@ -1,0 +1,119 @@
+/* Team finder (teamfinder.html). Builds on style.css and uses its theme variables. */
+
+[hidden]{display:none!important}
+
+/* ---------- signed-out gate ---------- */
+.tf-gate{display:grid;place-items:center;min-height:calc(100vh - var(--nav));padding:2rem 1rem;background:var(--content)}
+.tf-gate-msg{margin:0;color:var(--muted)}
+.tf-login{max-width:30rem;padding:2rem;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);text-align:center}
+.tf-login h1{margin-bottom:.7rem;font-size:clamp(1.6rem,4vw,2.1rem)}
+.tf-login p{margin:0 0 1.1rem}
+.tf-discord-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.3rem;border:0;border-radius:8px;background:#5865f2;color:#fff;font:700 1rem var(--body);cursor:pointer}
+.tf-discord-btn:hover:not(:disabled){background:#4752c4}
+.tf-discord-btn:disabled{opacity:.6;cursor:wait}
+.tf-fine{margin:1.1rem 0 0!important;color:var(--muted);font-size:.85rem;line-height:1.5}
+.tf-info{margin:0 0 1rem;padding:.5rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--content);color:var(--text);font-size:.92rem;text-align:left}
+.tf-error{margin:0 0 1rem;padding:.5rem .75rem;border:1px solid var(--bad);border-radius:8px;color:var(--bad);font-size:.92rem;text-align:left}
+
+/* ---------- list page ---------- */
+.tf-intro h1{margin-bottom:.5rem;font-size:clamp(1.5rem,3.5vw,2rem)}
+.tf-intro p{margin-bottom:.6rem}
+.tf-notice{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin-top:.4rem;padding:.55rem .9rem;border:1px solid var(--accent);border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.tf-linkbtn{padding:0;border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+.tf-linkbtn:hover{text-decoration-thickness:2px}
+.tf-count{margin:0 0 .8rem;color:var(--muted);font-size:.9rem}
+.tf-loaderror{padding:2.5rem 0;text-align:center;color:var(--muted)}
+
+/* cards reuse the game index card look (.card, .thumb, .body, .meta, .chips) */
+.tf-card{width:100%;padding:0;font:inherit;text-align:left;cursor:pointer}
+.tf-card.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 45%,transparent)}
+.tf-thumb{display:grid;place-items:center;aspect-ratio:2/1}
+.tf-card h3{overflow-wrap:anywhere}
+.tf-handle{color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.tf-match{margin:0;color:var(--muted);font-size:.84rem;line-height:1.4}
+.tf-match .tf-good{color:var(--good);font-weight:600}
+.chip.tf-new{border-color:var(--accent);color:var(--accent)}
+.card .chips{gap:.3rem}
+
+.tf-avatar{display:inline-grid;place-items:center;flex-shrink:0;width:var(--s,48px);height:var(--s,48px);overflow:hidden;border:2px solid var(--line);border-radius:50%;background:var(--panel)}
+.tf-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.tf-initial{color:var(--accent);font:700 calc(var(--s,48px) * .42) var(--head)}
+
+/* ---------- navbar avatar button ---------- */
+.tf-avatarbtn{display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:50%;background:var(--content);cursor:pointer}
+.tf-avatarbtn:hover,.tf-avatarbtn[aria-expanded="true"]{border-color:var(--accent)}
+.tf-avatarbtn .tf-avatar{border:0}
+
+/* ---------- side panel ---------- */
+.tf-scrim{position:fixed;inset:var(--nav) 0 0 0;z-index:44;background:rgba(0,0,0,.35)}
+.tf-panel{position:fixed;top:var(--nav);right:0;bottom:0;z-index:45;width:min(430px,100vw);overflow-y:auto;overscroll-behavior:contain;padding:1.25rem 1.25rem 2rem;border-left:1px solid var(--line);background:var(--panel);box-shadow:-6px 0 18px rgba(0,0,0,.35)}
+.tf-panel h2{margin-bottom:1rem;padding-right:2rem;font-size:1.3rem}
+.tf-close{position:absolute;top:.6rem;right:.7rem;padding:0 .3rem;border:0;background:none;color:var(--muted);font-size:1.6rem;line-height:1;cursor:pointer}
+.tf-close:hover{color:var(--accent)}
+
+.tf-switch{display:flex;align-items:center;gap:.75rem;font-weight:600;cursor:pointer}
+.tf-switch input{position:absolute;width:1px;height:1px;opacity:0}
+.tf-track{position:relative;flex-shrink:0;width:2.6rem;height:1.5rem;border-radius:999px;background:var(--line);transition:background-color .15s}
+.tf-track::after{content:"";position:absolute;top:3px;left:3px;width:calc(1.5rem - 6px);height:calc(1.5rem - 6px);border-radius:50%;background:#fff;transition:transform .15s}
+.tf-switch input:checked + .tf-track{background:var(--good)}
+.tf-switch input:checked + .tf-track::after{transform:translateX(1.1rem)}
+.tf-switch input:focus-visible + .tf-track{outline:2px solid var(--accent);outline-offset:2px}
+.tf-switch input:disabled + .tf-track{opacity:.6}
+.tf-hint{margin:.4rem 0 1.1rem;color:var(--muted);font-size:.85rem;line-height:1.45}
+
+.tf-identity{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1.1rem}
+.tf-identity-text{flex:1;min-width:0}
+.tf-identity-text .tf-handle{margin-top:.3rem}
+
+.tf-field > label,.tf-identity-text > label,.tf-panel legend{display:block;margin-bottom:.3rem;padding:0;font-weight:600}
+.tf-panel input[type=text],.tf-panel input[type=url],.tf-panel textarea,.tf-panel select{width:100%;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--content);color:var(--text);font:inherit}
+.tf-panel textarea{resize:vertical;line-height:1.45}
+.tf-panel [aria-invalid="true"]{border-color:var(--bad)}
+.tf-field{margin:0 0 1.1rem;padding:0;border:0;min-width:0}
+.tf-count-small{margin-top:.2rem;color:var(--muted);font-size:.8rem;font-weight:400;text-align:right}
+legend .tf-count-small{display:inline;margin:0 0 0 .3rem}
+
+.tf-skillbox{max-height:15rem;overflow-y:auto;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--content)}
+.tf-skillgroup + .tf-skillgroup{margin-top:.7rem}
+.tf-skillgroup h3{margin-bottom:.2rem;color:var(--muted);font:600 .82rem var(--body)}
+.tf-check{display:inline-flex;align-items:center;gap:.35rem;margin:.15rem .6rem .15rem 0;font-weight:400!important;cursor:pointer}
+.tf-check input{accent-color:var(--accent)}
+
+.tf-linklist{display:grid;gap:.4rem;margin:0 0 .6rem;padding:0;list-style:none}
+.tf-linkrow{display:flex;gap:.4rem}
+.tf-iconbtn{flex-shrink:0;width:2.2rem;border:1px solid var(--line);border-radius:8px;background:var(--content);color:var(--muted);font-size:1.2rem;cursor:pointer}
+.tf-iconbtn:hover{border-color:var(--bad);color:var(--bad)}
+.tf-small{padding:.3rem .8rem;font:600 .9rem var(--body);cursor:pointer}
+.tf-small:disabled{opacity:.5;cursor:default}
+
+.tf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 1.5rem}
+button.btn{border:0;font:600 1rem var(--body);cursor:pointer}
+button.btn.alt{border:1px solid var(--accent)}
+button.btn:disabled{opacity:.6;cursor:wait}
+.tf-status{margin:0;color:var(--muted);font-size:.9rem}
+.tf-status.ok{color:var(--good)}
+.tf-status.error{color:var(--bad)}
+
+.tf-account{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.tf-account .tf-fine{flex-basis:100%;margin:.2rem 0 0!important}
+.tf-danger{color:var(--bad)}
+
+/* ---------- profile pop-up ---------- */
+.tf-dialog{width:min(580px,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--text)}
+.tf-dialog::backdrop{background:rgba(0,0,0,.6)}
+.tf-dialog-inner{position:relative;padding:1.5rem 1.5rem 1.4rem}
+.tf-dlg-head{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem;padding-right:1.5rem}
+.tf-dlg-head h2{font-size:1.5rem;overflow-wrap:anywhere}
+.tf-dialog h3{margin:1.1rem 0 .4rem;font-size:1rem;color:var(--muted)}
+.tf-bio{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tf-legend{margin:.5rem 0 0;color:var(--muted);font-size:.8rem}
+.tf-links{display:grid;gap:.35rem;margin:0;padding:0;list-style:none}
+.tf-links a{overflow-wrap:anywhere}
+.tf-dlg-actions{margin-top:1.4rem}
+
+@media(max-width:480px){
+  .tf-panel{padding-inline:1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .tf-track,.tf-track::after{transition:none}
+}
