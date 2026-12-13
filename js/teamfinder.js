@@ -208,17 +208,12 @@
   }
   /* My own card: shown first when my profile is visible. Clicking it opens the edit panel. */
   function buildMyCard() {
-    const skills = me.skills || [];
-    const chips = skills.length ? h('div', { class: 'chips' },
-      skills.slice(0, 4).map(s => h('span', { class: 'chip' }, s)),
-      skills.length > 4 ? h('span', { class: 'chip' }, `+${skills.length - 4}`) : null) : null;
     const card = h('button', { type: 'button', class: 'card tf-card tf-me' },
       h('div', { class: 'thumb tf-thumb' }, avatar(me, 88)),
       h('div', { class: 'body' },
         h('div', {}, h('h3', {}, me.display_name), h('div', { class: 'tf-handle' }, '@' + me.discord_username)),
         me.bio ? h('p', { class: 'sum tf-sum' }, me.bio) : null,
         me.experience ? h('div', { class: 'meta' }, h('span', { class: 'boxed' }, levelLabel(me.experience))) : null,
-        chips,
         h('div', { class: 'tf-match' }, h('span', { class: 'tf-good' }, 'This is you'), ' · Click to edit')));
     card.addEventListener('click', openPanel);
     return card;
