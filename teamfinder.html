@@ -42,7 +42,7 @@
 <main id="app" hidden>
   <section class="intro tf-intro">
     <h1>Team finder</h1>
-    <p>People are listed best match first: the same experience level as you, with skills you don’t have yet.</p>
+    <p>People are listed best match first: shared size preferences, then the same experience level as you, with skills you don’t have yet.</p>
     <div id="notice" class="tf-notice" hidden>
       <span id="noticeText"></span>
       <button id="noticeBtn" class="tf-linkbtn" type="button">Open my profile</button>
@@ -50,7 +50,7 @@
   </section>
   <p id="count" class="tf-count" aria-live="polite"></p>
   <section id="gallery" class="gallery" aria-label="People looking for a team"></section>
-  <p id="empty" class="empty" hidden>Nobody else has made their profile visible yet.</p>
+  <p id="empty" class="empty" hidden>Nobody who shares a gender preference with you has made their profile visible yet.</p>
   <div id="loadError" class="tf-loaderror" hidden>
     <p>Couldn’t load the team finder. Check your connection and try again.</p>
     <button id="retryBtn" class="btn alt" type="button">Try again</button>
@@ -92,6 +92,23 @@
       <select id="fExp"></select>
     </div>
 
+    <fieldset class="tf-field tf-prefs">
+      <legend>Size preference</legend>
+      <div id="sizeBox" class="tf-prefbox"></div>
+    </fieldset>
+
+    <fieldset class="tf-field tf-prefs">
+      <legend>Gender preference</legend>
+      <p class="tf-hint">You’ll only see, and be seen by, people who share at least one of these.</p>
+      <div id="genderBox" class="tf-prefbox"></div>
+    </fieldset>
+
+    <fieldset class="tf-field tf-prefs">
+      <legend>Niche preference</legend>
+      <p class="tf-hint">Other people only see the niches they share with you.</p>
+      <div id="nicheBox" class="tf-prefbox"></div>
+    </fieldset>
+
     <fieldset class="tf-field tf-skills">
       <legend>Software I’m proficient in <span id="skillCount" class="tf-count-small"></span></legend>
       <div id="skillBox" class="tf-skillbox"></div>
@@ -131,6 +148,9 @@
     </div>
     <p id="dlgMatch" class="tf-match"></p>
     <section id="dlgBioSec"><h3>About</h3><p id="dlgBio" class="tf-bio"></p></section>
+    <section id="dlgSizeSec"><h3>Size preference</h3><div id="dlgSizes" class="chips"></div><p class="tf-legend">Highlighted ones are shared with you.</p></section>
+    <section id="dlgGenderSec"><h3>Gender preference</h3><div id="dlgGenders" class="chips"></div></section>
+    <section id="dlgNicheSec"><h3>Niches you share</h3><div id="dlgNiches" class="chips"></div></section>
     <section id="dlgSkillsSec"><h3>Software</h3><div id="dlgSkills" class="chips"></div><p class="tf-legend">Outlined skills are ones you don’t have yet.</p></section>
     <section id="dlgLinksSec"><h3>Links</h3><ul id="dlgLinks" class="tf-links"></ul></section>
     <div class="tf-dlg-actions"><a id="dlgDiscord" class="btn" target="_blank" rel="noopener noreferrer">Open in Discord</a></div>

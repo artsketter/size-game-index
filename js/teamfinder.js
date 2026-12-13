@@ -21,7 +21,28 @@
     { id: 'active_jammer', label: 'Active jammer' },
     { id: 'active_developer', label: 'Active developer' }
   ];
-  const PUBLIC_COLS = 'discord_id,discord_username,avatar_url,display_name,bio,experience,skills,links,updated_at';
+  /* Preference lists, in display order. The ids must match supabase/add_preferences.sql. */
+  const SIZES = [
+    { id: 'micro', label: 'Micro' }, { id: 'mini', label: 'Mini' }, { id: 'amazon', label: 'Amazon' },
+    { id: 'minigiant', label: 'Minigiant' }, { id: 'giant', label: 'Giant' }, { id: 'giga', label: 'Giga' },
+    { id: 'terra', label: 'Terra' }
+  ];
+  const GENDERS = [
+    { id: 'larger_female', label: 'Larger Female' }, { id: 'larger_male', label: 'Larger Male' },
+    { id: 'larger_femboy', label: 'Larger Femboy' }, { id: 'larger_futa', label: 'Larger Futa' }
+  ];
+  const NICHES = [
+    { id: 'furry', label: 'Furry' }, { id: 'expansion', label: 'Expansion' }, { id: 'muscle', label: 'Muscle' },
+    { id: 'fart', label: 'Fart' }, { id: 'pee', label: 'Pee' }, { id: 'scat', label: 'Scat' }, { id: 'gore', label: 'Gore' }
+  ];
+  const PREF_FIELDS = [
+    { key: 'size_prefs', box: '#sizeBox', options: SIZES },
+    { key: 'gender_prefs', box: '#genderBox', options: GENDERS },
+    { key: 'niche_prefs', box: '#nicheBox', options: NICHES }
+  ];
+  /* Keeps only known ids, without repeats, in the list's own order. */
+  const inOrder = (options, chosen) => { const set = new Set(chosen || []); return options.filter(o => set.has(o.id)).map(o => o.id); };
+  const labelOf = (options, id) => (options.find(o => o.id === id) || {}).label || id;
   const DISCORD_CDN = /^https:\/\/cdn\.discordapp\.com\//;
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -137,7 +158,9 @@
   function rankProfiles() {
     const myLevel = levelIndex(me.experience);
     const mine = new Set(me.skills || []);
+    const mySizes = new Set(me.size_prefs || []);
     profiles.forEach(p => {
+      p._sizes = inOrder(SIZES, p.size_prefs).filter(s => mySizes.has(s));   /* sizes we both like */
       const theirs = p.skills || [];
       const fresh = theirs.filter(s => !mine.has(s));
       const lvl = levelIndex(p.experience);
@@ -150,6 +173,7 @@
     });
   }
   const compare = (a, b) =>
+    b._sizes.length - a._sizes.length ||          /* shared size preferences come first */
     b._score - a._score ||
     (b._gap === 0) - (a._gap === 0) ||
     b._fresh.length - a._fresh.length ||
@@ -158,6 +182,7 @@
   /* ---------- cards ---------- */
   function matchNodes(p) {
     const bits = [];
+    if (p._sizes.length) bits.push(h('span', { class: 'tf-good' }, `${plural(p._sizes.length, 'size', 'sizes')} in common`));
     if (p._gap === 0) bits.push(h('span', { class: 'tf-good' }, 'Same level'));
     else if (p._gap === 1) bits.push('One level apart');
     if ((p.skills || []).length) bits.push(p._fresh.length ? `${plural(p._fresh.length, 'skill', 'skills')} you don’t have` : 'No new skills for you');
@@ -215,6 +240,7 @@
   }
   function renderNotice() {
     const parts = [];
+    if (!(me.gender_prefs || []).length) parts.push('Pick at least one gender preference. You’ll only see people who share one with you.');
     if (!me.experience || !(me.skills || []).length) parts.push('Set your experience level and software in your profile so the list can match you with the right people.');
     if (!me.visible) parts.push('Your profile is hidden, so other people can’t see you yet.');
     $('#notice').hidden = !parts.length;
@@ -239,6 +265,22 @@
     const skills = p.skills || [];
     $('#dlgSkills').replaceChildren(...skills.map(s => h('span', { class: 'chip' + (p._fresh.includes(s) ? ' tf-new' : '') }, s)));
     $('#dlgSkillsSec').hidden = !skills.length;
+
+    /* Sizes and genders: everything they picked, with the ones you share highlighted.
+       Niches: the database only ever sends the ones you share. */
+    const prefChips = (options, theirs, ours) => {
+      const shared = new Set(ours || []);
+      return inOrder(options, theirs).map(id => h('span', { class: 'chip' + (shared.has(id) ? ' tf-shared' : '') }, labelOf(options, id)));
+    };
+    const sizeChips = prefChips(SIZES, p.size_prefs, me.size_prefs);
+    $('#dlgSizes').replaceChildren(...sizeChips);
+    $('#dlgSizeSec').hidden = !sizeChips.length;
+    const genderChips = prefChips(GENDERS, p.gender_prefs, me.gender_prefs);
+    $('#dlgGenders').replaceChildren(...genderChips);
+    $('#dlgGenderSec').hidden = !genderChips.length;
+    const nicheChips = prefChips(NICHES, inOrder(NICHES, p.niche_prefs).filter(n => (me.niche_prefs || []).includes(n)), me.niche_prefs);
+    $('#dlgNiches').replaceChildren(...nicheChips);
+    $('#dlgNicheSec').hidden = !nicheChips.length;
 
     const links = (p.links || []).map(linkView).filter(Boolean);
     $('#dlgLinks').replaceChildren(...links.map(l => h('li', {}, h('a', { href: l.href, target: '_blank', rel: 'noopener noreferrer nofollow ugc' }, l.label))));
@@ -284,6 +326,15 @@
   function buildExperienceSelect() {
     $('#fExp').replaceChildren(h('option', { value: '' }, 'Select…'), ...LEVELS.map(l => h('option', { value: l.id }, l.label)));
   }
+  function buildPrefBoxes() {
+    PREF_FIELDS.forEach(f => {
+      $(f.box).replaceChildren(...f.options.map(o => {
+        const cb = h('input', { type: 'checkbox' });
+        cb.value = o.id;
+        return h('label', { class: 'tf-check' }, cb, h('span', {}, o.label));
+      }));
+    });
+  }
   function buildSkillBox() {
     const groups = new Map();
     skillOptions.forEach(o => { if (!groups.has(o.category)) groups.set(o.category, []); groups.get(o.category).push(o.name); });
@@ -316,6 +367,10 @@
     const mine = new Set(me.skills || []);
     $('#skillBox').querySelectorAll('input').forEach(cb => { cb.checked = mine.has(cb.value); });
     updateSkillCount();
+    PREF_FIELDS.forEach(f => {
+      const chosen = new Set(me[f.key] || []);
+      $(f.box).querySelectorAll('input').forEach(cb => { cb.checked = chosen.has(cb.value); });
+    });
     $('#linkList').replaceChildren();
     (me.links || []).forEach(l => addLinkRow(l));
     syncAddLink();
@@ -371,7 +426,12 @@
     if (linkProblem) errors.push(linkProblem);
     if (links.length > LINKS_MAX) errors.push(`You can add up to ${LINKS_MAX} links.`);
 
-    return errors.length ? { errors } : { values: { display_name: name, bio, experience, skills, links } };
+    const prefs = {};
+    PREF_FIELDS.forEach(f => {
+      prefs[f.key] = inOrder(f.options, [...$(f.box).querySelectorAll('input:checked')].map(cb => cb.value));
+    });
+
+    return errors.length ? { errors } : { values: { display_name: name, bio, experience, skills, links, ...prefs } };
   }
   const friendly = (error, fallback) => (error && error.code === '22023' && error.message) ? error.message : fallback;
 
@@ -396,7 +456,9 @@
     fillForm();
     setStatus('Saved.', 'ok');
     renderNavAvatar();
-    renderList();      /* my skills may have changed, so the ranking may too */
+    try { profiles = await fetchOthers(); }      /* a new gender preference changes who you can see */
+    catch (err) { console.error('Team finder: reloading the list failed', err); }
+    renderList();      /* my skills and sizes may have changed, so the ranking may too */
   });
   $('#fVisible').addEventListener('change', async e => {
     const box = e.target, want = box.checked;
@@ -431,6 +493,13 @@
   });
 
   /* ---------- loading data after sign-in ---------- */
+  /* Other people's visible profiles. The database only returns people who share at least one gender
+     preference with you, and only the niches you have in common (see supabase/add_preferences.sql). */
+  async function fetchOthers() {
+    const { data, error } = await sb.rpc('list_profiles');
+    if (error) throw error;
+    return data || [];
+  }
   async function loadAll(userId) {
     $('#loadError').hidden = true;
     const [prof, opts] = await Promise.all([
@@ -441,15 +510,12 @@
     if (opts.error) throw opts.error;
     const mine = Array.isArray(prof.data) ? prof.data[0] : prof.data;
     if (!mine) throw new Error('No profile was returned.');
-    const others = await sb.from('profiles').select(PUBLIC_COLS)
-      .eq('visible', true).neq('discord_id', mine.discord_id)
-      .order('updated_at', { ascending: false }).limit(500);
-    if (others.error) throw others.error;
+    const others = await fetchOthers();
     if (activeUser !== userId) return;          /* signed out while loading */
 
     me = mine;
     skillOptions = opts.data || [];
-    profiles = others.data || [];
+    profiles = others;
     buildSkillBox();
     renderNavAvatar();
     renderNotice();
@@ -508,6 +574,7 @@
   /* ---------- start ---------- */
   async function init() {
     buildExperienceSelect();
+    buildPrefBoxes();
     if (!window.supabase || !window.supabase.createClient) { showGate('The sign-in library is missing. Add js/supabase.js (see supabase/README.md).', true); return; }
     if (/YOUR-/.test(SUPABASE_URL + SUPABASE_KEY)) { showGate('Add your Supabase URL and key at the top of js/teamfinder.js.', true); return; }
 

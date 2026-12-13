@@ -35,6 +35,9 @@
 .tf-match{margin:0;color:var(--muted);font-size:.84rem;line-height:1.4}
 .tf-match .tf-good{color:var(--good);font-weight:600}
 .chip.tf-new{border-color:var(--accent);color:var(--accent)}
+.chip.tf-shared{border-color:var(--good);color:var(--good);font-weight:600}
+.tf-prefbox{padding:.45rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--content)}
+.tf-prefs .tf-hint{margin:0 0 .4rem}
 .card .chips{gap:.3rem}
 
 .tf-avatar{display:inline-grid;place-items:center;flex-shrink:0;width:var(--s,48px);height:var(--s,48px);overflow:hidden;border:2px solid var(--line);border-radius:50%;background:var(--panel)}
