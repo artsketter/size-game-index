@@ -28,6 +28,13 @@ h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
 .shrink span{font-size:calc(1em - var(--i) * .14em)}
 .navbar input,.navsearch input{width:min(320px,48vw);padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--content);color:var(--text);font:inherit}
 .nav-right{display:flex;align-items:center;gap:.6rem}
+.nav-left{display:flex;align-items:center;gap:.9rem;min-width:0}
+.nav-divider{flex:none;width:1px;height:1.7rem;background:var(--line)}
+.nav-link{color:var(--text);text-decoration:none;font:600 1.2rem var(--head);white-space:nowrap}
+.nav-link:hover{color:var(--accent)}
+.nav-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+/* small screens: keep the logo, drop the site name so the new link and the right-hand controls still fit */
+@media(max-width:600px){.nav-left .brand > span{display:none}.nav-left{gap:.7rem;flex:none}.nav-right{flex:1;min-width:0;justify-content:flex-end}.nav-right input{width:100%;min-width:0}.nav-right > button{flex:none}}
 .theme-toggle{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line);background:var(--content);color:var(--text);font-size:1.1rem;cursor:pointer}
 .theme-toggle:hover{border-color:var(--accent)}
 
