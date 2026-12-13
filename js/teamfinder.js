@@ -538,7 +538,12 @@
   }
   $('#loginBtn').addEventListener('click', async () => {
     $('#loginBtn').disabled = true;
-    const { error } = await sb.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } });
+    /* "custom:discord" is set up in Supabase -> Authentication -> Providers. Asking only for "openid identify"
+       means Discord shares the username and avatar but never the email address. */
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: 'custom:discord',
+      options: { redirectTo: location.origin + location.pathname, scopes: 'openid identify' }
+    });
     if (error) { console.error('Team finder: sign-in failed', error); showGate('Couldn’t start the Discord sign-in. Please try again.', true); }
   });
 
