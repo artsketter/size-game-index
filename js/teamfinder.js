@@ -260,8 +260,7 @@
     $('#dlgSkills').replaceChildren(...skills.map(s => h('span', { class: 'chip' + (p._fresh.includes(s) ? ' tf-new' : '') }, s)));
     $('#dlgSkillsSec').hidden = !skills.length;
 
-    /* Sizes and genders: everything they picked, with the ones you share highlighted.
-       Niches: the database only ever sends the ones you share. */
+    /* Sizes, genders and niches: everything they picked, with the ones you share highlighted. */
     const prefChips = (options, theirs, ours) => {
       const shared = new Set(ours || []);
       return inOrder(options, theirs).map(id => h('span', { class: 'chip' + (shared.has(id) ? ' tf-shared' : '') }, labelOf(options, id)));
@@ -272,7 +271,7 @@
     const genderChips = prefChips(GENDERS, p.gender_prefs, me.gender_prefs);
     $('#dlgGenders').replaceChildren(...genderChips);
     $('#dlgGenderSec').hidden = !genderChips.length;
-    const nicheChips = prefChips(NICHES, inOrder(NICHES, p.niche_prefs).filter(n => (me.niche_prefs || []).includes(n)), me.niche_prefs);
+    const nicheChips = prefChips(NICHES, p.niche_prefs, me.niche_prefs);
     $('#dlgNiches').replaceChildren(...nicheChips);
     $('#dlgNicheSec').hidden = !nicheChips.length;
 
@@ -488,7 +487,7 @@
 
   /* ---------- loading data after sign-in ---------- */
   /* Other people's visible profiles. The database only returns people who share at least one gender
-     preference with you, and only the niches you have in common (see supabase/add_preferences.sql). */
+     preference with you (see supabase/add_preferences.sql). */
   async function fetchOthers() {
     const { data, error } = await sb.rpc('list_profiles');
     if (error) throw error;
