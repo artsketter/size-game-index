@@ -35,10 +35,16 @@
     { id: 'furry', label: 'Furry' }, { id: 'expansion', label: 'Expansion' }, { id: 'muscle', label: 'Muscle' },
     { id: 'fart', label: 'Fart' }, { id: 'pee', label: 'Pee' }, { id: 'scat', label: 'Scat' }, { id: 'gore', label: 'Gore' }
   ];
+  const SPECIALIZATIONS = [
+    { id: 'programmer', label: 'Programmer' }, { id: '2d_artist', label: '2D Artist' },
+    { id: '3d_artist', label: '3D Artist' }, { id: 'writer', label: 'Writer' },
+    { id: 'sound_artist', label: 'Sound Artist' }, { id: 'game_designer', label: 'Game Designer' }
+  ];
   const PREF_FIELDS = [
     { key: 'size_prefs', box: '#sizeBox', options: SIZES },
     { key: 'gender_prefs', box: '#genderBox', options: GENDERS },
-    { key: 'niche_prefs', box: '#nicheBox', options: NICHES }
+    { key: 'niche_prefs', box: '#nicheBox', options: NICHES },
+    { key: 'specializations', box: '#specBox', options: SPECIALIZATIONS }
   ];
   /* Keeps only known ids, without repeats, in the list's own order. */
   const inOrder = (options, chosen) => { const set = new Set(chosen || []); return options.filter(o => set.has(o.id)).map(o => o.id); };
@@ -269,6 +275,10 @@
     const nicheChips = prefChips(NICHES, p.niche_prefs, me.niche_prefs);
     $('#dlgNiches').replaceChildren(...nicheChips);
     $('#dlgNicheSec').hidden = !nicheChips.length;
+
+    const specChips = inOrder(SPECIALIZATIONS, p.specializations).map(id => h('span', { class: 'chip' }, labelOf(SPECIALIZATIONS, id)));
+    $('#dlgSpecs').replaceChildren(...specChips);
+    $('#dlgSpecSec').hidden = !specChips.length;
 
     const links = (p.links || []).map(linkView).filter(Boolean);
     $('#dlgLinks').replaceChildren(...links.map(l => h('li', {}, h('a', { href: l.href, target: '_blank', rel: 'noopener noreferrer nofollow ugc' }, l.label))));
