@@ -168,6 +168,7 @@
       const levelPoints = gap === 0 ? 100 : gap === 1 ? 40 : gap === 2 ? 10 : 0;
       const complement = theirs.length ? fresh.length / theirs.length : 0;   /* share of their skills you lack */
       p._fresh = fresh;
+      p._common = theirs.length - fresh.length;   /* skills you both have */
       p._gap = gap;
       p._score = levelPoints + complement * 60;
     });
@@ -185,19 +186,13 @@
     if (p._sizes.length) bits.push(h('span', { class: 'tf-good' }, `${plural(p._sizes.length, 'size', 'sizes')} in common`));
     if (p._gap === 0) bits.push(h('span', { class: 'tf-good' }, 'Same level'));
     else if (p._gap === 1) bits.push('One level apart');
-    if ((p.skills || []).length) bits.push(p._fresh.length ? `${plural(p._fresh.length, 'skill', 'skills')} you don’t have` : 'No new skills for you');
+    if ((p.skills || []).length) {
+      bits.push(`${plural(p._common, 'skill', 'skills')} in common`);
+      bits.push(`${plural(p._fresh.length, 'skill', 'skills')} you don’t have`);
+    }
     const out = [];
     bits.forEach((b, i) => { if (i) out.push(' · '); out.push(b); });
     return out;
-  }
-  function skillChips(p, max) {
-    const list = p.skills || [];
-    if (!list.length) return null;
-    const ordered = [...p._fresh, ...list.filter(s => !p._fresh.includes(s))];   /* new-to-you skills first */
-    const wrap = h('div', { class: 'chips' });
-    ordered.slice(0, max).forEach(s => wrap.append(h('span', { class: 'chip' + (p._fresh.includes(s) ? ' tf-new' : '') }, s)));
-    if (ordered.length > max) wrap.append(h('span', { class: 'chip' }, `+${ordered.length - max}`));
-    return wrap;
   }
   function buildCard(p) {
     const match = matchNodes(p);
@@ -207,7 +202,6 @@
         h('div', {}, h('h3', {}, p.display_name), h('div', { class: 'tf-handle' }, '@' + p.discord_username)),
         p.bio ? h('p', { class: 'sum tf-sum' }, p.bio) : null,
         p.experience ? h('div', { class: 'meta' }, h('span', { class: 'boxed' }, levelLabel(p.experience))) : null,
-        skillChips(p, 4),
         match.length ? h('div', { class: 'tf-match' }, match) : null));
     card.addEventListener('click', () => openProfile(p, card));
     return card;
